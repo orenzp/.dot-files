@@ -39,6 +39,7 @@ echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://
 
 sudo DEBIAN_FRONTEND=noninteractive add-apt-repository -y ppa:fish-shell/release-3
 sudo DEBIAN_FRONTEND=noninteractive add-apt-repository -y ppa:git-core/ppa
+sudo DEBIAN_FRONTEND=noninteractive add-apt-repository -y ppa:zhangsongcui3371/fastfetch
 
 # Updated Kubernetes repository (pkgs.k8s.io)
 curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.28/deb/Release.key | sudo gpg --batch --yes --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
@@ -61,7 +62,7 @@ function ask_permission() {
 message "Installing Ubuntu packages"
 sleep 3
 
-PACKAGES="bash-completion vim software-properties-common dirmngr apt-transport-https lsb-release iputils-ping ca-certificates etckeeper gpg smartmontools ansible ansible-lint terraform fish fortune-mod fortunes ntpdate unzip"
+PACKAGES="bash-completion vim software-properties-common dirmngr apt-transport-https lsb-release iputils-ping ca-certificates etckeeper gpg smartmontools ansible ansible-lint terraform fish fastfetch fortune-mod fortunes ntpdate unzip"
 
 if [ "$IS_WSL2" = false ]; then
     message "Non-WSL environment: adding hardware tools (tlp)"
