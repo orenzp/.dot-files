@@ -32,10 +32,10 @@ if status is-interactive
   function fish_greeting
     if type -q fortune
       echo
-      if test -f ~/.fortunes/jordan_peterson
-        fortune -s ~/.fortunes/jordan_peterson
+      if test -d ~/.fortunes
+        fortune -s 50% ~/.fortunes riddles humorists computers definitions
       else
-        fortune -s
+        fortune -s riddles humorists computers definitions
       end
       echo
     end
