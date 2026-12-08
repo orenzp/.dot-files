@@ -74,6 +74,22 @@ fi
 sudo DEBIAN_FRONTEND=noninteractive apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get -y upgrade
 sudo DEBIAN_FRONTEND=noninteractive apt-get -y install --no-install-recommends $PACKAGES
 
+if ! command -v stern >/dev/null 2>&1; then
+    message "Installing stern"
+    STERN_TAG=$(curl -fsSL https://api.github.com/repos/stern/stern/releases/latest | grep -oE '"tag_name":\s*"v[^"]+"' | head -n1 | cut -d'"' -f4)
+    STERN_VERSION="${STERN_TAG#v}"
+    if [[ -n "$STERN_VERSION" ]]; then
+        TMP_DIR=$(mktemp -d)
+        curl -fsSL "https://github.com/stern/stern/releases/download/${STERN_TAG}/stern_${STERN_VERSION}_linux_${ARCH}.tar.gz" \
+            -o "${TMP_DIR}/stern.tar.gz"
+        tar -xzf "${TMP_DIR}/stern.tar.gz" -C "$TMP_DIR" stern
+        sudo install -m 0755 "${TMP_DIR}/stern" /usr/local/bin/stern
+        rm -rf "$TMP_DIR"
+    else
+        echo "Warning: failed to determine latest stern release version" >&2
+    fi
+fi
+
 if ask_permission $'\e[1;32mDo you want to install Azure CLI?? (y/n)?\e[0m'; then
     curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
 else

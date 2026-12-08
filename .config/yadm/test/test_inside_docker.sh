@@ -32,6 +32,13 @@ for pkg in $PACKAGES; do
     fi
 done
 
+if command -v stern >/dev/null 2>&1; then
+    echo "[OK] stern is installed ($(stern --version | head -n1))"
+else
+    echo "[FAIL] stern is NOT installed"
+    MISSING_PACKAGES+=("stern")
+fi
+
 # Specific check for timezone
 TIMEZONE=$(cat /etc/timezone || echo "Not found")
 echo "Current Timezone: $TIMEZONE"
