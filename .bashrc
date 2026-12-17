@@ -144,3 +144,9 @@ export PATH="/Users/oren.zipori/.local/bin:$PATH"
 export PATH="$PATH:/Users/oren.zipori/.lmstudio/bin"
 # End of LM Studio CLI section
 
+
+# Let cmux's claude wrapper win, so sessions resume after quitting
+[ -n "$CMUX_CLAUDE_WRAPPER_SHIM_ROOT" ] && export PATH="$CMUX_CLAUDE_WRAPPER_SHIM_ROOT:$PATH"
+
+# Route agy (Antigravity) through cmux's wrapper so its sessions resume too
+[ -n "$CMUX_BUNDLED_CLI_PATH" ] && agy() { "$(dirname "$CMUX_BUNDLED_CLI_PATH")/agy" "$@"; }

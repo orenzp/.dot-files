@@ -11,3 +11,7 @@
 	helper = /usr/local/share/gcm-core/git-credential-manager
 [credential "https://dev.azure.com"]
 	useHttpPath = true
+[credential "azrepos:org/Au10tix-AD"]
+	username = Oren.Zipori@au10tix.com
+[credential "azrepos:org/au10tix-ad"]
+	username = Oren.Zipori@au10tix.com

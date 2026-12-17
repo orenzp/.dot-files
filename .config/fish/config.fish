@@ -43,7 +43,7 @@ if status is-interactive
 
   set -l current_tty (tty 2>/dev/null); and set -gx GPG_TTY $current_tty # For Yadm Encrypt command to work.
 
-  if test -d ~/repos
+  if test "$PWD" = "$HOME"; and test -d ~/repos
     cd ~/repos
   end
 
@@ -60,3 +60,16 @@ if status is-interactive
   end
 end
 
+
+# Let cmux's claude wrapper win, so sessions resume after quitting
+if set -q CMUX_CLAUDE_WRAPPER_SHIM_ROOT
+    fish_add_path -gmP $CMUX_CLAUDE_WRAPPER_SHIM_ROOT
+end
+
+# Route agy (Antigravity) through cmux's wrapper so its sessions resume too
+if set -q CMUX_BUNDLED_CLI_PATH
+    function agy --wraps agy
+        set -l cmux_agy (path dirname $CMUX_BUNDLED_CLI_PATH)/agy
+        $cmux_agy $argv
+    end
+end
