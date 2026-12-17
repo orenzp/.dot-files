@@ -4,3 +4,4 @@
 .ssh/*.pub
 .ssh/*rsa*
 .ssh/att.ssh
+.config/cmux/cmux.json

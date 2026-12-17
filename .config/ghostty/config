@@ -1,0 +1,7 @@
+command = /opt/homebrew/bin/fish
+font-size = 16
+macos-option-as-alt = true
+scrollback-limit = 100000
+window-padding-x = 8
+window-padding-y = 6
+copy-on-select = clipboard
