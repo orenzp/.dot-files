@@ -43,7 +43,7 @@ if status is-interactive
 
   set -l current_tty (tty 2>/dev/null); and set -gx GPG_TTY $current_tty # For Yadm Encrypt command to work.
 
-  if test "$PWD" = "$HOME"; and test -d ~/repos
+  if not set -q CMUX_WORKSPACE_ID; and test "$PWD" = "$HOME"; and test -d ~/repos
     cd ~/repos
   end
 
